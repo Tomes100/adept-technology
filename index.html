@@ -1,390 +1,416 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adept Technology Morocco — Solutions Électriques & Technologiques</title>
-  <meta name="description" content="ADEPT TECHNOLOGY MOROCCO — Spécialiste en travaux d'électricité, import/export de technologie et solutions techniques à Casablanca, Maroc.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            brand: { DEFAULT: '#2563EB', light: '#3B82F6', dark: '#1D4ED8' },
-            slate: { 900: '#0F172A', 800: '#1E293B', 700: '#334155', 600: '#475569', 500: '#64748B', 400: '#94A3B8', 300: '#CBD5E1', 200: '#E2E8F0', 100: '#F1F5F9', 50: '#F8FAFC' }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(37,99,235,0.3); } 50% { box-shadow: 0 0 40px rgba(37,99,235,0.6); } }
-    .fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; }
-    .fade-up-d1 { animation-delay: 0.15s; }
-    .fade-up-d2 { animation-delay: 0.3s; }
-    .fade-up-d3 { animation-delay: 0.45s; }
-    .fade-up-d4 { animation-delay: 0.6s; }
-    .float { animation: float 6s ease-in-out infinite; }
-    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); }
-    .glass-light { background: rgba(255,255,255,0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.3); }
-    .card-hover { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
-    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
-    .gradient-text { background: linear-gradient(135deg, #2563EB, #60A5FA); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-grid { background-image: linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px); background-size: 60px 60px; }
-    [data-reveal] { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.4,0,0.2,1); }
-    [data-reveal].visible { opacity: 1; transform: translateY(0); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adept Technology Morocco — Robotics, Automation & Electrical Engineering</title>
+<link rel="icon" href="favicon.ico">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Inter',sans-serif}
+html{scroll-behavior:smooth}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
+.glass-dark{background:rgba(0,0,0,.4);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease forwards;opacity:0}
+.fade-up.visible{opacity:1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{animation:float 3s ease-in-out infinite}
+.card-hover{transition:all .3s ease}
+.card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.gradient-red{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.gradient-dark{background:linear-gradient(135deg,#111827,#1f2937)}
+.nav-link{position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#dc2626;transition:width .3s}
+.nav-link:hover::after{width:100%}
+.hero-overlay{background:linear-gradient(135deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.4) 50%,rgba(220,38,38,.2) 100%)}
+</style>
+<script>
+tailwind.config={theme:{extend:{colors:{brand:'#dc2626','brand-dark':'#991b1b'}}}}
+</script>
 </head>
-<body class="font-sans text-slate-800 bg-slate-50 antialiased">
+<body class="bg-gray-950 text-white">
 
-  <!-- Navbar -->
-  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand/30 group-hover:scale-110 transition-transform">A</div>
-        <div>
-          <span class="font-bold text-lg text-slate-900 tracking-tight">ADEPT</span>
-          <span class="font-light text-sm text-slate-500 block -mt-1 tracking-widest uppercase">Technology</span>
-        </div>
-      </a>
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#services" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors">Services</a>
-        <a href="#about" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors">À Propos</a>
-        <a href="#why" class="text-sm font-medium text-slate-600 hover:text-brand transition-colors">Avantages</a>
-        <a href="#contact" class="px-5 py-2.5 bg-brand text-white text-sm font-semibold rounded-xl hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25">Contact</a>
-      </div>
-      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
-        <span class="w-6 h-0.5 bg-slate-700 transition-all"></span>
-        <span class="w-6 h-0.5 bg-slate-700 transition-all"></span>
-        <span class="w-4 h-0.5 bg-slate-700 transition-all"></span>
-      </button>
-    </div>
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-xl border-t border-slate-200">
-      <div class="px-6 py-4 flex flex-col gap-4">
-        <a href="#services" class="text-sm font-medium text-slate-700 hover:text-brand">Services</a>
-        <a href="#about" class="text-sm font-medium text-slate-700 hover:text-brand">À Propos</a>
-        <a href="#why" class="text-sm font-medium text-slate-700 hover:text-brand">Avantages</a>
-        <a href="#contact" class="text-sm font-medium text-brand font-semibold">Contact →</a>
-      </div>
-    </div>
-  </nav>
+<!-- Navigation -->
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300" style="background:rgba(3,7,18,.85);backdrop-filter:blur(12px)">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 md:h-20">
+<a href="#hero" class="flex items-center gap-3">
+<img src="Adept-Logo.png" alt="Adept Technology Morocco" class="h-12 md:h-14">
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a href="#robotics" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Robotics</a>
+<a href="#services" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Services</a>
+<a href="#products" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Products</a>
+<a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">About</a>
+<a href="#contact" class="px-5 py-2 bg-brand text-white text-sm font-semibold rounded-full hover:bg-brand-dark transition">Contact Us</a>
+</div>
+<button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-white">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+</div>
+<div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+<a href="#robotics" class="block py-2 text-gray-300 hover:text-white">Robotics</a>
+<a href="#services" class="block py-2 text-gray-300 hover:text-white">Services</a>
+<a href="#products" class="block py-2 text-gray-300 hover:text-white">Products</a>
+<a href="#about" class="block py-2 text-gray-300 hover:text-white">About</a>
+<a href="#contact" class="block py-2 text-gray-300 hover:text-white">Contact</a>
+</div>
+</div>
+</nav>
 
-  <!-- Hero -->
-  <section class="relative min-h-screen flex items-center overflow-hidden bg-slate-900">
-    <div class="absolute inset-0 hero-grid"></div>
-    <div class="absolute top-20 right-10 w-96 h-96 bg-brand/20 rounded-full blur-3xl float"></div>
-    <div class="absolute bottom-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl float" style="animation-delay:-3s"></div>
-    <!-- Decorative circuit lines -->
-    <div class="absolute inset-0 overflow-hidden opacity-10">
-      <svg class="absolute top-1/4 right-0 w-1/2 h-1/2" viewBox="0 0 400 400" fill="none"><path d="M0 200h150l50-50h100" stroke="#2563EB" stroke-width="1"/><path d="M0 250h100l30 30h170" stroke="#2563EB" stroke-width="1"/><circle cx="150" cy="200" r="4" fill="#2563EB"/><circle cx="200" cy="150" r="4" fill="#2563EB"/><circle cx="130" cy="280" r="4" fill="#2563EB"/></svg>
-    </div>
-    <div class="relative max-w-7xl mx-auto px-6 py-32 md:py-0">
-      <div class="max-w-3xl">
-        <div class="fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-blue-300 text-sm font-medium mb-8">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Casablanca, Maroc — Depuis 2019
-        </div>
-        <h1 class="fade-up fade-up-d1 text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight tracking-tight">
-          Solutions<br>
-          <span class="gradient-text">Électriques &</span><br>
-          Technologiques
-        </h1>
-        <p class="fade-up fade-up-d2 mt-6 text-lg md:text-xl text-slate-400 max-w-xl leading-relaxed">
-          Installation électrique, maintenance industrielle, import/export de technologies — votre partenaire technique de confiance au Maroc.
-        </p>
-        <div class="fade-up fade-up-d3 mt-10 flex flex-wrap gap-4">
-          <a href="#contact" class="px-8 py-4 bg-brand text-white font-semibold rounded-2xl hover:bg-brand-dark transition-all shadow-xl shadow-brand/30 hover:shadow-brand/50 hover:-translate-y-0.5">
-            Demander un Devis
-          </a>
-          <a href="#services" class="px-8 py-4 glass text-white font-semibold rounded-2xl hover:bg-white/10 transition-all">
-            Nos Services →
-          </a>
-        </div>
-        <!-- Stats -->
-        <div class="fade-up fade-up-d4 mt-16 flex gap-10 md:gap-16">
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-white">6+</div>
-            <div class="text-sm text-slate-500 mt-1">Années d'expérience</div>
-          </div>
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-white">200+</div>
-            <div class="text-sm text-slate-500 mt-1">Projets réalisés</div>
-          </div>
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-white">100%</div>
-            <div class="text-sm text-slate-500 mt-1">Engagement qualité</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500">
-      <span class="text-xs tracking-widest uppercase">Scroll</span>
-      <div class="w-5 h-8 rounded-full border-2 border-slate-600 flex items-start justify-center p-1">
-        <div class="w-1 h-2 bg-slate-500 rounded-full animate-bounce"></div>
-      </div>
-    </div>
-  </section>
+<!-- Hero -->
+<section id="hero" class="relative min-h-screen flex items-center">
+<div class="absolute inset-0">
+<img src="images/Home-Background.jpg" alt="" class="w-full h-full object-cover">
+<div class="hero-overlay absolute inset-0"></div>
+</div>
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-gray-300 mb-8">
+<span class="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
+Robotics · Automation · Engineering
+</div>
+<h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight mb-6">
+Adept Technology Morocco<br>
+<span class="text-brand">Your Right Partner</span> for the Future.
+</h1>
+<p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed">
+Elevate Your Business: Expert Integration of Advanced Robotics Solutions.
+</p>
+<div class="flex flex-wrap gap-4">
+<a href="#robotics" class="px-8 py-4 gradient-red text-white font-semibold rounded-full hover:scale-105 transition-transform shadow-lg shadow-red-900/30">Explore Robotics</a>
+<a href="#services" class="px-8 py-4 glass text-white font-semibold rounded-full hover:bg-white/10 transition">Our Services</a>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- Services -->
-  <section id="services" class="py-24 md:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-20" data-reveal>
-        <span class="text-brand font-semibold text-sm tracking-widest uppercase">Nos Services</span>
-        <h2 class="mt-4 text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">Des solutions complètes pour vos besoins</h2>
-        <p class="mt-4 text-slate-500 text-lg">De l'installation à la maintenance, nous couvrons l'ensemble de vos besoins électriques et technologiques.</p>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Service 1 -->
-        <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-slate-50 to-white border border-slate-100 group" data-reveal>
-          <div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:scale-110 transition-all duration-300">
-            <svg class="w-7 h-7 text-brand group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-3">Installation Électrique</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">Installation complète de systèmes électriques résidentiels, commerciaux et industriels aux normes internationales.</p>
-        </div>
-        <!-- Service 2 -->
-        <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-slate-50 to-white border border-slate-100 group" data-reveal>
-          <div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:scale-110 transition-all duration-300">
-            <svg class="w-7 h-7 text-brand group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.384-3.19A1 1 0 015 11.14V5.07a1 1 0 011.036-.838l9.928 1.332a1 1 0 01.864.99v4.586a1 1 0 01-.468.838l-5.384 3.19a1 1 0 01-1.056 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-3">Maintenance & SAV</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">Services de maintenance préventive et corrective pour garantir la continuité et la sécurité de vos installations.</p>
-        </div>
-        <!-- Service 3 -->
-        <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-slate-50 to-white border border-slate-100 group" data-reveal>
-          <div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:scale-110 transition-all duration-300">
-            <svg class="w-7 h-7 text-brand group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9 9 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-3">Import / Export Tech</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">Importation et distribution d'équipements technologiques de pointe. Réseau international de fournisseurs certifiés.</p>
-        </div>
-        <!-- Service 4 -->
-        <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-slate-50 to-white border border-slate-100 group" data-reveal>
-          <div class="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:scale-110 transition-all duration-300">
-            <svg class="w-7 h-7 text-brand group-hover:text-white transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-3">Conseil Technique</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">Expertise et accompagnement dans la conception de vos projets électriques et technologiques. Études et audits.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Trusted By -->
+<section class="py-16 bg-gray-900/50 border-y border-white/5">
+<div class="max-w-7xl mx-auto px-4">
+<p class="text-center text-sm font-medium text-gray-500 uppercase tracking-widest mb-10">Trusted By Industry Leaders</p>
+<div class="flex flex-wrap items-center justify-center gap-12 md:gap-20">
+<img src="images/DANONE.jpg" alt="Danone" class="h-12 md:h-16 object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition duration-300">
+<img src="images/SEBN-MA.jpg" alt="SEBN-MA" class="h-12 md:h-16 object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition duration-300">
+<img src="images/RMC.jpeg" alt="RMC" class="h-12 md:h-16 object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition duration-300">
+<img src="images/TE_Connectivity.png" alt="TE Connectivity" class="h-12 md:h-16 object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition duration-300">
+</div>
+</div>
+</section>
 
-  <!-- About -->
-  <section id="about" class="py-24 md:py-32 bg-slate-50">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <div data-reveal>
-          <span class="text-brand font-semibold text-sm tracking-widest uppercase">À Propos</span>
-          <h2 class="mt-4 text-3xl md:text-5xl font-bold text-slate-900 tracking-tight leading-tight">L'excellence technique au service du Maroc</h2>
-          <p class="mt-6 text-slate-500 text-lg leading-relaxed">
-            Fondée à Casablanca, <strong class="text-slate-700">ADEPT TECHNOLOGY MOROCCO</strong> est une entreprise spécialisée dans les travaux d'électricité et le négoce de technologies. Nous combinons expertise locale et réseau international pour livrer des solutions fiables et innovantes.
-          </p>
-          <p class="mt-4 text-slate-500 leading-relaxed">
-            Notre équipe d'ingénieurs et techniciens qualifiés s'engage à respecter les normes les plus strictes, garantissant sécurité, performance et durabilité pour chaque projet.
-          </p>
-          <div class="mt-10 grid grid-cols-2 gap-6">
-            <div class="p-5 rounded-2xl bg-white border border-slate-100">
-              <div class="text-2xl font-bold text-brand">ISO</div>
-              <div class="text-sm text-slate-500 mt-1">Normes internationales</div>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-slate-100">
-              <div class="text-2xl font-bold text-brand">24/7</div>
-              <div class="text-sm text-slate-500 mt-1">Support technique</div>
-            </div>
-          </div>
-        </div>
-        <!-- Visual -->
-        <div class="relative" data-reveal>
-          <div class="aspect-square rounded-3xl bg-gradient-to-br from-brand via-blue-500 to-blue-700 shadow-2xl shadow-brand/20 overflow-hidden relative">
-            <div class="absolute inset-0 hero-grid opacity-20"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-              <div class="text-center text-white">
-                <svg class="w-24 h-24 mx-auto opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-                <div class="mt-4 text-2xl font-bold tracking-tight opacity-90">ADEPT</div>
-                <div class="text-sm tracking-widest opacity-60 uppercase">Technology Morocco</div>
-              </div>
-            </div>
-            <!-- Decorative floating elements -->
-            <div class="absolute top-8 right-8 w-20 h-20 rounded-2xl glass float"></div>
-            <div class="absolute bottom-12 left-8 w-16 h-16 rounded-full glass float" style="animation-delay:-2s"></div>
-          </div>
-          <!-- Floating badge -->
-          <div class="absolute -bottom-6 -left-6 px-6 py-4 bg-white rounded-2xl shadow-xl border border-slate-100">
-            <div class="text-sm font-semibold text-slate-900">🇲🇦 Casablanca</div>
-            <div class="text-xs text-slate-500">Depuis 2019</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Robotics Section -->
+<section id="robotics" class="py-24 bg-gray-950">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20">
+<span class="text-brand font-semibold text-sm uppercase tracking-widest">Our Robotics Solutions</span>
+<h2 class="text-4xl sm:text-5xl font-bold mt-4">Advanced Robotics for Every Industry</h2>
+<p class="text-gray-400 mt-4 max-w-2xl mx-auto">From autonomous mobile robots to industrial automation, we deliver cutting-edge robotic solutions tailored to your needs.</p>
+</div>
 
-  <!-- Why Choose Us -->
-  <section id="why" class="py-24 md:py-32 bg-slate-900 relative overflow-hidden">
-    <div class="absolute inset-0 hero-grid"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand/10 rounded-full blur-3xl"></div>
-    <div class="relative max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-20" data-reveal>
-        <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Pourquoi Nous Choisir</span>
-        <h2 class="mt-4 text-3xl md:text-5xl font-bold text-white tracking-tight">Votre réussite est notre priorité</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-3xl glass card-hover" data-reveal>
-          <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">Qualité Certifiée</h3>
-          <p class="text-slate-400 leading-relaxed">Nous respectons les normes internationales les plus strictes. Chaque installation est testée et certifiée conforme.</p>
-        </div>
-        <div class="p-8 rounded-3xl glass card-hover" data-reveal>
-          <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">Réactivité</h3>
-          <p class="text-slate-400 leading-relaxed">Intervention rapide et respect des délais. Notre équipe est mobilisable sous 24h pour les urgences techniques.</p>
-        </div>
-        <div class="p-8 rounded-3xl glass card-hover" data-reveal>
-          <div class="w-12 h-12 rounded-xl bg-brand/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">Prix Compétitifs</h3>
-          <p class="text-slate-400 leading-relaxed">Des tarifs transparents et compétitifs sans compromis sur la qualité. Devis gratuit et détaillé pour chaque projet.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- AMR -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/AMR-SJV-SW500.png" alt="AMR" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Autonomous Mobile Robot (AMR)</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Take your warehouse operations to the next level with Adept Technology Morocco Autonomous Mobile Robots (AMRs). Our solution is meticulously crafted for seamless integration into warehouse environments, offering a transformative approach to material handling and logistics.</p>
+</div>
+</div>
+<!-- AGV -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/SJV-W600DS-DL.png" alt="AGV" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Automated Guided Vehicle (AGV)</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Elevate your material handling operations with Adept Technology Morocco Automated Guided Vehicles (AGVs). Meticulously engineered for precision and efficiency, our AGVs redefine the logistics landscape, seamlessly automating material transport with unmatched reliability.</p>
+</div>
+</div>
+<!-- Forklift -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/SFL-CDD14.png" alt="Autonomous Forklift" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Autonomous Forklift</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Step into a new era of warehouse efficiency with Adept Technology Morocco Autonomous Forklift. Engineered with cutting-edge technology, our forklifts redefine material handling by combining precision, adaptability, and safety in a single intelligent solution.</p>
+</div>
+</div>
+<!-- Cleaning Robot -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/cleanning-robot.png" alt="Cleaning Robot" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Cleaning Robot</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Welcome to a new era of smart cleaning solutions with Adept Technology Morocco Cleaning Robot. Engineered for efficiency and precision, our robotic cleaning assistant revolutionizes the way you maintain a pristine environment with ease.</p>
+</div>
+</div>
+<!-- Serving Robot -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/Serv-robot.png" alt="Serving Robot" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Serving Robot</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Step into a new era of service sophistication as Adept Technology's Serving Robot takes center stage in your restaurant and hotel. Custom-crafted for the unique demands of hospitality, this robotic serving assistant redefines the dining and guest experience by seamlessly delivering exceptional service with a touch of futuristic elegance.</p>
+</div>
+</div>
+<!-- Industrial Robots -->
+<div class="card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-56 bg-gray-800 flex items-center justify-center p-6"><img src="images/Industrial_robot-home.png" alt="Industrial Robots" class="max-h-full object-contain"></div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-3">Industrial Robots</h3>
+<p class="text-gray-400 text-sm leading-relaxed">Enter the realm of unparalleled industrial automation with Adept Technology Morocco Industrial Robots. Engineered for precision, adaptability, and efficiency, robotic solutions redefine manufacturing and industrial processes across diverse sectors.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- Contact -->
-  <section id="contact" class="py-24 md:py-32 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16">
-        <div data-reveal>
-          <span class="text-brand font-semibold text-sm tracking-widest uppercase">Contact</span>
-          <h2 class="mt-4 text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">Parlons de votre projet</h2>
-          <p class="mt-4 text-slate-500 text-lg">Contactez-nous pour un devis gratuit ou pour toute question sur nos services.</p>
-          <div class="mt-10 space-y-6">
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-slate-900">Adresse</div>
-                <div class="text-slate-500 mt-1">10 Rue Liberté, 3ème étage, Appt 05<br>Casablanca, Maroc</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-slate-900">Téléphone</div>
-                <div class="text-slate-500 mt-1">+212 5XX-XXXXXX</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-slate-900">Email</div>
-                <div class="text-slate-500 mt-1">contact@adept-technology.ma</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-brand" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </div>
-              <div>
-                <div class="font-semibold text-slate-900">LinkedIn</div>
-                <a href="https://linkedin.com/company/adept-technology20" target="_blank" class="text-brand hover:underline mt-1 block">adept-technology20</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Contact Form -->
-        <div data-reveal>
-          <form class="p-8 md:p-10 rounded-3xl bg-slate-50 border border-slate-100 space-y-6" onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent='Message envoyé ✓'; this.querySelector('.submit-btn').classList.add('bg-emerald-500');">
-            <div class="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-2">Nom complet</label>
-                <input type="text" placeholder="Votre nom" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all text-sm">
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                <input type="email" placeholder="votre@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all text-sm">
-              </div>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">Sujet</label>
-              <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all text-sm text-slate-600">
-                <option>Installation Électrique</option>
-                <option>Maintenance</option>
-                <option>Import / Export</option>
-                <option>Conseil Technique</option>
-                <option>Autre</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-2">Message</label>
-              <textarea rows="4" placeholder="Décrivez votre projet..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-all text-sm resize-none"></textarea>
-            </div>
-            <button type="submit" class="submit-btn w-full py-4 bg-brand text-white font-semibold rounded-xl hover:bg-brand-dark transition-all shadow-lg shadow-brand/25 text-sm">
-              Envoyer le Message
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Services Section -->
+<section id="services" class="py-24 bg-gray-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-20">
+<span class="text-brand font-semibold text-sm uppercase tracking-widest">Our Services</span>
+<h2 class="text-4xl sm:text-5xl font-bold mt-4">Empowering Efficiency</h2>
+<p class="text-gray-400 mt-4 max-w-3xl mx-auto">Adept Technology Morocco's Advanced PLC, Drive Solutions and Electrical Services</p>
+</div>
 
-  <!-- Footer -->
-  <footer class="py-12 bg-slate-900 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-bold text-sm">A</div>
-          <span class="text-slate-400 text-sm">© 2024 ADEPT TECHNOLOGY MOROCCO. Tous droits réservés.</span>
-        </div>
-        <div class="flex gap-6">
-          <a href="#services" class="text-sm text-slate-500 hover:text-white transition-colors">Services</a>
-          <a href="#about" class="text-sm text-slate-500 hover:text-white transition-colors">À Propos</a>
-          <a href="#contact" class="text-sm text-slate-500 hover:text-white transition-colors">Contact</a>
-          <a href="https://linkedin.com/company/adept-technology20" target="_blank" class="text-sm text-slate-500 hover:text-white transition-colors">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+<!-- Service Cards -->
+<div class="grid lg:grid-cols-3 gap-8 mb-24">
+<div class="card-hover bg-gray-800/50 rounded-2xl p-8 border border-white/5">
+<div class="w-14 h-14 gradient-red rounded-xl flex items-center justify-center mb-6">
+<svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+</div>
+<h3 class="text-2xl font-bold mb-4">PLC Solutions</h3>
+<p class="text-gray-400 leading-relaxed">Adept technology Morocco excels in seamless integration solutions and advanced PLC services. With a focus on precision and efficiency, we design, implement, and maintain tailored PLC systems. Our commitment to innovation empowers businesses to thrive in industrial automation.</p>
+</div>
 
-  <script>
-    // Navbar scroll effect
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'shadow-sm', 'border-b', 'border-slate-200/50');
-      } else {
-        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'shadow-sm', 'border-b', 'border-slate-200/50');
-      }
-    });
+<div class="card-hover bg-gray-800/50 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/Drives-abb.png" alt="Drives" class="max-h-full object-contain"></div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-4">Drive Solutions</h3>
+<p class="text-gray-400 leading-relaxed">Adept technology Morocco excels in integrating cutting-edge drive technologies into diverse industrial settings, offering comprehensive services from design to ongoing support. Specializing in variable frequency drives (VFDs), servo drives, and advanced drive systems, our skilled team ensures optimal performance and efficiency.</p>
+</div>
+</div>
 
-    // Mobile menu
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+<div class="card-hover bg-gray-800/50 rounded-2xl overflow-hidden border border-white/5">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4 gap-4">
+<img src="images/armoires-electriques.jpg" alt="Electrical" class="max-h-full w-1/2 object-cover rounded-lg">
+<img src="images/abb-plc.jpg" alt="PLC" class="max-h-full w-1/2 object-cover rounded-lg">
+</div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-4">Electrical Engineering & Installations</h3>
+<p class="text-gray-400 leading-relaxed">Adept technology Morocco excels in seamlessly Engineering and installation electrical solutions, offering customized solutions for diverse industrial and commercial needs.</p>
+</div>
+</div>
+</div>
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
-    }, { threshold: 0.15 });
-    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-  </script>
+<!-- Integration Services -->
+<div class="glass rounded-3xl p-8 md:p-12">
+<div class="text-center mb-12">
+<h3 class="text-3xl font-bold">We Offer Integrated Automation Solutions</h3>
+<p class="text-gray-400 mt-3">Engineering Excellence from Concept to Optimization.</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">01</div>
+<h4 class="font-bold text-lg mb-2">Project Study & Design</h4>
+<p class="text-gray-400 text-sm">Trust our experts to conduct thorough project studies, including feasibility assessments and detailed designs.</p>
+</div>
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">02</div>
+<h4 class="font-bold text-lg mb-2">Engineering</h4>
+<p class="text-gray-400 text-sm">Specializing in PLC, drives, robotics (both mobile and industrial), and electrical solutions, our engineering team delivers cutting-edge solutions.</p>
+</div>
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">03</div>
+<h4 class="font-bold text-lg mb-2">Erection & Commissioning</h4>
+<p class="text-gray-400 text-sm">Seamlessly transition from project setup to full-scale operation.</p>
+</div>
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">04</div>
+<h4 class="font-bold text-lg mb-2">Improvement of Existing Facilities</h4>
+<p class="text-gray-400 text-sm">Optimize your current infrastructure with our improvement services.</p>
+</div>
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">05</div>
+<h4 class="font-bold text-lg mb-2">Troubleshooting</h4>
+<p class="text-gray-400 text-sm">Count on us for quick and effective troubleshooting services.</p>
+</div>
+<div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+<div class="text-brand text-3xl font-black mb-3">06</div>
+<h4 class="font-bold text-lg mb-2">24/7 Support</h4>
+<p class="text-gray-400 text-sm">We offer 24/7 support to our clients.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="py-24 bg-gray-950">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<span class="text-brand font-semibold text-sm uppercase tracking-widest">Product Catalog</span>
+<h2 class="text-4xl sm:text-5xl font-bold mt-4">Our Products</h2>
+</div>
+<div class="max-w-md mx-auto mb-12">
+<div class="relative">
+<svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<input id="product-search" type="text" placeholder="Search products..." class="w-full pl-12 pr-4 py-3 bg-gray-900 border border-white/10 rounded-full text-white placeholder-gray-500 focus:outline-none focus:border-brand transition" oninput="filterProducts()">
+</div>
+</div>
+<div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="SJV-SW500 AMR Autonomous Mobile Robot">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/AMR-SJV-SW500.png" alt="SJV-SW500" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">SJV-SW500</h4><p class="text-gray-400 text-sm">Robots SJV-SW500, equipped with SRC series core controller, has an ultra-low chassis for seamless warehouse integration.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="AMB-800K jacking robot">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/AMB-800K.png" alt="AMB-800K" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">AMB-800K</h4><p class="text-gray-400 text-sm">The AMB-800K rotary jacking robot is equipped with SRC-800 series controller for high-precision material handling.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="AMB-JS Safety Jacking Car SLAM">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/AMB-JS.png" alt="AMB-JS" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">AMB-JS</h4><p class="text-gray-400 text-sm">The AMB-JS Safety Jacking Car is a laser SLAM handling robot for safe and efficient operations.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="SJV-W600DS-DL AGV Omni-directional">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/SJV-W600DS-DL.png" alt="SJV-W600DS-DL" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">SJV-W600DS-DL</h4><p class="text-gray-400 text-sm">Laser Slam Omni-directional AGV Robotics for versatile material transport.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="SJV-SW600 rotary jacking robot">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/SJV-SW600.png" alt="SJV-SW600" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">SJV-SW600</h4><p class="text-gray-400 text-sm">The SJV-SW600 rotary jacking robot for advanced warehouse automation.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="AMB-300JZ jacking robot">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/AMB-300JZ.png" alt="AMB-300JZ" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">AMB-300JZ</h4><p class="text-gray-400 text-sm">Compact jacking robot variant for agile material handling in tight spaces.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="SFL-CDD14 Autonomous Forklift">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/SFL-CDD14.png" alt="SFL-CDD14" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">SFL-CDD14</h4><p class="text-gray-400 text-sm">Autonomous forklift model for heavy-duty warehouse logistics.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="PadBot W2 delivery robot">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4">
+<div class="text-6xl">🤖</div>
+</div>
+<div class="p-5"><h4 class="font-bold mb-2">PadBot W2</h4><p class="text-gray-400 text-sm">PadBot W2 is a delivery robot that serves to deliver parcels or documents with ease and efficiency.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="Serving Robot hospitality restaurant">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/Serv-robot.png" alt="Serving Robot" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">Serving Robot</h4><p class="text-gray-400 text-sm">Redefine dining and guest experience with our robotic serving assistant.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="Cleaning Robot smart">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/cleanning-robot.png" alt="Cleaning Robot" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">Cleaning Robot</h4><p class="text-gray-400 text-sm">Smart cleaning solutions for maintaining pristine environments effortlessly.</p></div>
+</div>
+
+<div class="product-card card-hover bg-gray-900 rounded-2xl overflow-hidden border border-white/5" data-name="Industrial Robots manufacturing automation">
+<div class="h-48 bg-gray-800 flex items-center justify-center p-4"><img src="images/Industrial_robot-home.png" alt="Industrial Robots" class="max-h-full object-contain"></div>
+<div class="p-5"><h4 class="font-bold mb-2">Industrial Robots</h4><p class="text-gray-400 text-sm">Precision industrial robots for manufacturing and process automation.</p></div>
+</div>
+
+</div>
+<p id="no-results" class="hidden text-center text-gray-500 mt-8">No products found.</p>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-24 bg-gray-900">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="text-brand font-semibold text-sm uppercase tracking-widest">About Us</span>
+<h2 class="text-4xl sm:text-5xl font-bold mt-4 mb-8">Adept Technology Morocco</h2>
+<div class="space-y-6 text-gray-300 leading-relaxed text-lg">
+<p><strong class="text-white">Adept Technology Morocco (ATM)</strong>, created in 2018, in Casablanca City of Morocco.</p>
+<p>ATM, since its creation, it's a pioneer in the activities of <strong class="text-white">electricity, automation and Robotics.</strong></p>
+<p>Our know-how and our skills are based on a design office, our skills field and experienced and motivated staff.</p>
+</div>
+<div class="mt-10 flex gap-8">
+<div><div class="text-4xl font-black text-brand">2018</div><div class="text-gray-400 text-sm mt-1">Founded</div></div>
+<div><div class="text-4xl font-black text-brand">3</div><div class="text-gray-400 text-sm mt-1">Core Domains</div></div>
+<div><div class="text-4xl font-black text-brand">24/7</div><div class="text-gray-400 text-sm mt-1">Support</div></div>
+</div>
+</div>
+<div class="relative">
+<div class="glass rounded-3xl p-8 space-y-6">
+<div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+<div class="w-12 h-12 gradient-red rounded-lg flex items-center justify-center flex-shrink-0">⚡</div>
+<div><div class="font-semibold">Electrical Engineering</div><div class="text-gray-400 text-sm">Industrial & commercial installations</div></div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+<div class="w-12 h-12 gradient-red rounded-lg flex items-center justify-center flex-shrink-0">🤖</div>
+<div><div class="font-semibold">Robotics</div><div class="text-gray-400 text-sm">Mobile & industrial robot integration</div></div>
+</div>
+<div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+<div class="w-12 h-12 gradient-red rounded-lg flex items-center justify-center flex-shrink-0">⚙️</div>
+<div><div class="font-semibold">Automation</div><div class="text-gray-400 text-sm">PLC, drives & control systems</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-24 bg-gray-950">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<span class="text-brand font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
+<h2 class="text-4xl sm:text-5xl font-bold mt-4">Contact Adept Technology Morocco</h2>
+<p class="text-gray-400 mt-4">Please fill out the form below or call us. We'd love to hear from you.</p>
+</div>
+<form class="glass rounded-3xl p-8 md:p-12 space-y-6" onsubmit="event.preventDefault();alert('Thank you! We will get back to you soon.')">
+<div class="grid sm:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+<input type="text" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand transition">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+<input type="text" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand transition">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+<input type="email" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand transition">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2">Phone</label>
+<input type="tel" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand transition">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+<textarea rows="5" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-brand transition resize-none"></textarea>
+</div>
+<button type="submit" class="w-full py-4 gradient-red text-white font-semibold rounded-xl hover:scale-[1.02] transition-transform">Send Message</button>
+</form>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 bg-gray-900 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<img src="Adept-Logo.png" alt="ATM" class="h-16 mx-auto mb-6">
+<p class="text-gray-400 text-sm">© 2024 Adept Technology Morocco. All rights reserved.</p>
+<p class="text-gray-600 text-xs mt-2">Website by Sierra Web Development Team</p>
+</div>
+</footer>
+
+<script>
+function filterProducts(){const q=document.getElementById('product-search').value.toLowerCase();const cards=document.querySelectorAll('.product-card');let found=0;cards.forEach(c=>{const match=c.dataset.name.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)found++});document.getElementById('no-results').classList.toggle('hidden',found>0)}
+
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');n.style.background=window.scrollY>50?'rgba(3,7,18,.95)':'rgba(3,7,18,.85)'});
+
+// Close mobile menu on link click
+document.querySelectorAll('#mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
+</script>
 </body>
 </html>
