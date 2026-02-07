@@ -1,0 +1,11 @@
+{
+  "name": "adept-technology-morocco",
+  "version": "1.0.0",
+  "description": "Adept Technology Morocco - Website",
+  "scripts": {
+    "start": "serve -s . -l 8080"
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}
