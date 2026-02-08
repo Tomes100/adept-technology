@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Catalog - Adept Technology Morocco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{brand:'#dc2626','brand-dark':'#991b1b','brand-light':'#ef4444'}}}}</script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        .filter-bar.sticky-active{position:fixed;top:64px;left:0;right:0;z-index:40;backdrop-filter:blur(16px);background:rgba(15,23,42,0.9);border-bottom:1px solid rgba(51,65,85,0.5);padding:12px 0}
+        .product-card{transition:transform 0.3s ease,box-shadow 0.3s ease}
+        .product-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(220,38,38,0.15)}
+        .category-btn{transition:all 0.2s ease}
+        .category-btn.active{background:#dc2626;color:#fff;border-color:#dc2626}
+        .fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+        .product-card.hidden{display:none}
+    </style>
+</head>
+<body class="bg-slate-950 text-white font-['Inter']">
+    <div id="navbar"></div>
+
+    <!-- Hero Banner -->
+    <section class="relative min-h-[40vh] flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.1),transparent_70%)]"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23334155%22%20fill-opacity%3D%220.08%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30"></div>
+        <div class="relative z-10 text-center px-4">
+            <nav class="flex justify-center mb-6 text-sm text-slate-400">
+                <a href="index.html" class="hover:text-brand transition-colors">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-white">Products</span>
+            </nav>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Products <span class="text-brand">Catalog</span></h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">Explore our complete range of robotics and automation solutions</p>
+        </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="filter-bar bg-slate-900/80 border-b border-slate-800 py-4 z-40" id="filter-bar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <div class="relative w-full md:w-80">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="product-search" placeholder="Search products..." class="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="category-btn active px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="all">All</button>
+                    <button class="category-btn px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="amr">AMR</button>
+                    <button class="category-btn px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="agv">AGV</button>
+                    <button class="category-btn px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="forklift">Forklift</button>
+                    <button class="category-btn px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="service">Service Robots</button>
+                    <button class="category-btn px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-slate-300 hover:border-brand hover:text-white" data-category="industrial">Industrial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="product-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- SJV-SW500 -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="amr">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/AMR-SJV-SW500.png" alt="SJV-SW500 AMR" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">SJV-SW500 AMR</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">Robots SJV-SW500, equipped with SRC series core controller, has an ultra-low chassis, so that it can drill into the shelf for jacking and transfer with a limit load of 500kg. This AMR transport tracking robot has various navigation methods and flexible deployment. Its slim body enables to move in all directions easily.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 500kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Navigation: Multiple</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Controller: SRC series</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMB-800K -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="amr">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/AMB-800K.png" alt="AMB-800K" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AMB-800K</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">The AMB-800K rotary jacking robot is equipped with SRC-800 series controller. It has an ultra-low chassis and can drill into the rack for jacking and handling. The load is up to 800kg, and it can control the rotation of the robot body and the steering of lifting goods. It supports pure laser SLAM navigation.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 800kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Navigation: Laser SLAM</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Controller: SRC-800</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMB-JS -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="amr">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/AMB-JS.png" alt="AMB-JS" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AMB-JS Safety Jacking Car</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">The AMB-JS Safety Jacking Car is a laser SLAM handling robot with a 500KG or 1000KG load capacity. It accurately identifies material racks and safely lifts goods, equipped with SRC-3000FS safety controller complying with CE MD safety standards.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 500-1000kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Safety: CE MD</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Controller: SRC-3000FS</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMB-300JZ -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="amr">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/AMB-300JZ.png" alt="AMB-300JZ" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">AMB-300JZ Jacking Robot</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">The AMB-300JZ is a compact and agile jacking robot designed for lighter load applications. With a 300kg capacity, it excels in tight spaces and high-density storage environments, offering precise navigation and reliable rack handling for streamlined warehouse operations.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 300kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Jacking Robot</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SJV-W600DS-DL -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="agv">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/SJV-W600DS-DL.png" alt="SJV-W600DS-DL" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">SJV-W600DS-DL AGV</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">Laser Slam Omni-directional AGV Robotics SJV-W600DS-DL, equipped with SRC series core controller, has an ultra-low chassis, so that it can drill into the shelf for jacking and transfer with a limit load of 600kg. This laser-guided AGV has various navigation methods and flexible deployment.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 600kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Navigation: Laser SLAM</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Omni-directional</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SJV-SW600 -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="agv">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/SJV-SW600.png" alt="SJV-SW600" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">SJV-SW600 AGV</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">The SJV-SW600 rotary jacking robot, powered by an SRC-800 controller, lifts up to 600kg. It smoothly maneuvers under shelves using dual lasers for laser SLAM navigation or a hybrid option with QR code/reflector support.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Load: 600kg</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Navigation: Dual Laser SLAM</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Controller: SRC-800</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SFL-CDD14 -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="forklift">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/SFL-CDD14.png" alt="SFL-CDD14" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">SFL-CDD14 Autonomous Forklift</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">The SFL-CDD14 is a fully autonomous forklift engineered for demanding warehouse operations. With intelligent path planning and obstacle avoidance, it handles pallet transport, stacking, and retrieval tasks around the clock with minimal human intervention.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Autonomous Forklift</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Application: Warehouse</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PadBot W2 -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="service">
+                <div class="h-[200px] bg-gradient-to-br from-brand-dark/30 to-slate-900 flex items-center justify-center p-4">
+                    <svg class="w-20 h-20 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/><circle cx="12" cy="9" r="3" stroke-width="1"/></svg>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">PadBot W2</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">PadBot W2 is a delivery robot that serves to deliver parcels or documents to your designated destination. The auto-navigation system ensures safe delivery, saving on manpower and materials. The inbuilt smart notification and QR code security allows for a more secured collection.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Delivery Robot</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Features: Auto-navigation, QR Security</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Serving Robot -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="service">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/Serv-robot.png" alt="Serving Robot" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Restaurant & Hotel Serving Robot</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">Enhance your hospitality experience with our intelligent serving robot. Designed for restaurants, hotels, and event venues, it autonomously delivers food and beverages to guests with smooth navigation and a friendly interactive display.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Service Robot</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Application: Hospitality</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cleaning Robot -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="service">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/cleanning-robot.png" alt="Cleaning Robot" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Smart Cleaning Robot</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">Our commercial-grade smart cleaning robot delivers autonomous floor cleaning for malls, airports, hospitals, and office buildings. With intelligent path planning and obstacle avoidance, it maintains spotless environments around the clock.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Cleaning Robot</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Application: Commercial</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industrial Robots -->
+            <div class="product-card fade-up bg-slate-800/50 border border-slate-700 rounded-2xl overflow-hidden" data-category="industrial">
+                <div class="h-[200px] bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-4">
+                    <img src="images/Industrial_robot-home.png" alt="Industrial Robot" class="max-h-full max-w-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">Industrial Robot Solutions</h3>
+                    <p class="text-slate-400 text-sm line-clamp-3 mb-4">Engineered for precision, adaptability, and efficiency across diverse manufacturing sectors. Our industrial robot arms and systems handle welding, assembly, pick-and-place, and quality inspection with unmatched reliability.</p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Type: Industrial</span>
+                        <span class="px-2.5 py-1 bg-slate-700/60 rounded-full text-xs text-slate-300">Application: Manufacturing</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="contact.html" class="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold rounded-lg transition-colors">Request Quote</a>
+                        <a href="#" class="text-sm text-brand-light hover:text-white transition-colors">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No results message -->
+        <div id="no-results" class="hidden text-center py-16">
+            <svg class="w-16 h-16 text-slate-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <h3 class="text-xl font-semibold text-slate-400 mb-2">No products found</h3>
+            <p class="text-slate-500">Try adjusting your search or filter criteria</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center bg-gradient-to-r from-brand-dark/20 via-brand/10 to-brand-dark/20 border border-slate-700 rounded-3xl p-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Can't find what you need?</h2>
+            <p class="text-lg text-slate-300 mb-8">Contact us for custom robotics solutions tailored to your specific requirements</p>
+            <a href="contact.html" class="inline-flex items-center gap-2 px-8 py-4 bg-brand hover:bg-brand-dark text-white font-semibold rounded-xl transition-colors text-lg">
+                Contact Us
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/components.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        initPage('products');
+        initProductSearch();
+
+        // Fade-up animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Sticky filter bar
+        const filterBar = document.getElementById('filter-bar');
+        const filterBarTop = filterBar.offsetTop;
+        const filterBarPlaceholder = document.createElement('div');
+        filterBarPlaceholder.style.display = 'none';
+        filterBar.parentNode.insertBefore(filterBarPlaceholder, filterBar);
+        window.addEventListener('scroll', () => {
+            if (window.scrollY >= filterBarTop) {
+                filterBarPlaceholder.style.display = 'block';
+                filterBarPlaceholder.style.height = filterBar.offsetHeight + 'px';
+                filterBar.classList.add('sticky-active');
+            } else {
+                filterBarPlaceholder.style.display = 'none';
+                filterBar.classList.remove('sticky-active');
+            }
+        });
+    </script>
+</body>
+</html>

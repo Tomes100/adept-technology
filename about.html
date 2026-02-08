@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Adept Technology Morocco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{brand:'#dc2626','brand-dark':'#991b1b','brand-light':'#ef4444'}}}}</script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(30,41,59,0.5); backdrop-filter: blur(12px); border: 1px solid rgba(100,116,139,0.2); }
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #dc2626, #991b1b); transform: translateX(-50%); }
+        @media (max-width: 768px) { .timeline-line { left: 24px; } }
+        .client-logo { filter: grayscale(100%) brightness(0.7); transition: filter 0.3s ease; }
+        .client-logo:hover { filter: grayscale(0%) brightness(1); }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+    <div id="navbar"></div>
+
+    <!-- Hero -->
+    <section class="relative min-h-[40vh] flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand rounded-full blur-[128px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-dark rounded-full blur-[100px]"></div>
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">About <span class="text-brand">Adept Technology</span> Morocco</h1>
+            <nav class="text-slate-400 text-sm">
+                <a href="index.html" class="hover:text-brand transition">Home</a>
+                <span class="mx-2">›</span>
+                <span class="text-white">About</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-up">
+                <span class="text-brand font-semibold text-sm tracking-widest uppercase">Our Story</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-6">Adept Technology Morocco (ATM)</h2>
+                <p class="text-slate-300 leading-relaxed mb-4">Created in 2018, in Casablanca City of Morocco, ATM since its creation, is a pioneer in the activities of electricity, automation and Robotics.</p>
+                <p class="text-slate-400 leading-relaxed">Our know-how and our skills are based on a design office, our skills field and experienced and motivated staff.</p>
+            </div>
+            <div class="fade-up grid grid-cols-2 gap-4">
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-4xl font-black text-brand">6+</div>
+                    <div class="text-slate-400 text-sm mt-1">Years Experience</div>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-4xl font-black text-brand">50+</div>
+                    <div class="text-slate-400 text-sm mt-1">Projects Delivered</div>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-4xl font-black text-brand">20+</div>
+                    <div class="text-slate-400 text-sm mt-1">Clients Served</div>
+                </div>
+                <div class="glass rounded-2xl p-6 text-center">
+                    <div class="text-4xl font-black text-brand">24/7</div>
+                    <div class="text-slate-400 text-sm mt-1">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-20 px-4 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-brand font-semibold text-sm tracking-widest uppercase">Our Journey</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3">Company Timeline</h2>
+            </div>
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+                <div class="space-y-12">
+                    <!-- 2018 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2018</span>
+                                <h3 class="font-semibold text-lg mt-1">Company Founded in Casablanca</h3>
+                                <p class="text-slate-400 text-sm mt-1">ATM was established to serve Morocco's industrial automation needs.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                    <!-- 2019 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2"></div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2019</span>
+                                <h3 class="font-semibold text-lg mt-1">First Major Industrial Project</h3>
+                                <p class="text-slate-400 text-sm mt-1">Successfully delivered our first large-scale industrial automation project.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 2020 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2020</span>
+                                <h3 class="font-semibold text-lg mt-1">Expanded to Robotics Solutions</h3>
+                                <p class="text-slate-400 text-sm mt-1">Broadened our portfolio to include cutting-edge robotics solutions.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                    <!-- 2021 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2"></div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2021</span>
+                                <h3 class="font-semibold text-lg mt-1">International Partnerships</h3>
+                                <p class="text-slate-400 text-sm mt-1">Formed strategic partnerships with international suppliers and brands.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 2022 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2022</span>
+                                <h3 class="font-semibold text-lg mt-1">Launched AMR/AGV Product Line</h3>
+                                <p class="text-slate-400 text-sm mt-1">Introduced Autonomous Mobile Robots and Automated Guided Vehicles.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                    <!-- 2023 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2"></div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2023</span>
+                                <h3 class="font-semibold text-lg mt-1">Trusted by Industry Leaders</h3>
+                                <p class="text-slate-400 text-sm mt-1">Earned the trust of Danone, TE Connectivity, and other major corporations.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 2024 -->
+                    <div class="fade-up relative flex flex-col md:flex-row items-start md:items-center">
+                        <div class="md:w-1/2 md:text-right md:pr-12">
+                            <div class="glass rounded-2xl p-6">
+                                <span class="text-brand font-bold text-lg">2024</span>
+                                <h3 class="font-semibold text-lg mt-1">Continued Growth & Innovation</h3>
+                                <p class="text-slate-400 text-sm mt-1">Expanding capabilities and pushing the boundaries of industrial technology.</p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-brand rounded-full border-4 border-slate-950 z-10"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-brand font-semibold text-sm tracking-widest uppercase">What Drives Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3">Our Values</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="fade-up glass rounded-2xl p-8 text-center hover:border-brand/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-brand/20 transition">
+                        <svg class="w-7 h-7 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Innovation</h3>
+                    <p class="text-slate-400 text-sm">Staying current with industry trends and cutting-edge technology.</p>
+                </div>
+                <div class="fade-up glass rounded-2xl p-8 text-center hover:border-brand/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-brand/20 transition">
+                        <svg class="w-7 h-7 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Precision</h3>
+                    <p class="text-slate-400 text-sm">Meticulous engineering in every project we undertake.</p>
+                </div>
+                <div class="fade-up glass rounded-2xl p-8 text-center hover:border-brand/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-brand/20 transition">
+                        <svg class="w-7 h-7 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Reliability</h3>
+                    <p class="text-slate-400 text-sm">24/7 support and unwavering commitment to your success.</p>
+                </div>
+                <div class="fade-up glass rounded-2xl p-8 text-center hover:border-brand/40 transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-brand/20 transition">
+                        <svg class="w-7 h-7 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Partnership</h3>
+                    <p class="text-slate-400 text-sm">Your trusted technology partner every step of the way.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="py-20 px-4 bg-slate-900/50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 fade-up">
+                <span class="text-brand font-semibold text-sm tracking-widest uppercase">Our Clients</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3">Trusted By</h2>
+            </div>
+            <div class="fade-up flex flex-wrap items-center justify-center gap-10 md:gap-16">
+                <img src="images/DANONE.jpg" alt="Danone" class="client-logo h-16 md:h-20 rounded-lg object-contain">
+                <img src="images/SEBN-MA.jpg" alt="SEBN-MA" class="client-logo h-16 md:h-20 rounded-lg object-contain">
+                <img src="images/RMC.jpeg" alt="RMC" class="client-logo h-16 md:h-20 rounded-lg object-contain">
+                <img src="images/TE_Connectivity.png" alt="TE Connectivity" class="client-logo h-16 md:h-20 rounded-lg object-contain">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-4">
+        <div class="max-w-3xl mx-auto text-center fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Partner with Us?</h2>
+            <p class="text-slate-400 mb-8">Let's discuss how Adept Technology Morocco can transform your operations.</p>
+            <a href="contact.html" class="inline-block bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-brand/25">
+                Get in Touch →
+            </a>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/components.js"></script>
+    <script>
+        // Fade-up animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        initPage('about');
+    </script>
+</body>
+</html>
